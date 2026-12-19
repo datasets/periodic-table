@@ -1,7 +1,7 @@
 {
   "name": "periodic-table",
   "title": "Periodic Table of Elements: All 118 Elements and Their Properties",
-  "description": "All 118 chemical elements with atomic number, symbol, period and group, atomic weight, electron configuration, electronegativity, radius, ionization energy, melting and boiling points, density, state and year of discovery. The 1800s found more elements than any other century, 47 of the 118; the last four were named in 2016. From PubChem, the US National Library of Medicine's chemistry database.",
+  "description": "The 1800s found more chemical elements than any other century, 47 of the 118; the last four were named in 2016. All 118 elements with atomic number, symbol, period and group, atomic weight, electron configuration, electronegativity, radius, ionization energy, melting and boiling points, density, state and year of discovery, from PubChem, the US National Library of Medicine's chemistry database.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -197,7 +197,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#7e22ce"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
