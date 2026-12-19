@@ -1,0 +1,236 @@
+{
+  "name": "periodic-table",
+  "title": "Periodic Table of Elements: All 118 Elements and Their Properties",
+  "description": "All 118 chemical elements with atomic number, symbol, period and group, atomic weight, electron configuration, electronegativity, radius, ionization energy, melting and boiling points, density, state and year of discovery. The 19th century found more elements than any other, 47 of the 118; the last four were named in 2016. From PubChem, the US National Library of Medicine's chemistry database.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "periodic table",
+    "chemical elements",
+    "atomic weight",
+    "electronegativity",
+    "chemistry",
+    "PubChem",
+    "element properties",
+    "melting point",
+    "electron configuration"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "PubChem is run by the National Center for Biotechnology Information (NCBI, US National Library of Medicine); NCBI places no restrictions on the use or distribution of the data it holds (NCBI policies). Please credit PubChem.",
+      "path": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PubChem (NCBI, US National Library of Medicine), Periodic Table of Elements, CSV download",
+      "path": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV",
+      "version": "retrieved 2026-12-19, sha256 c1354b71e83eeb7909dc6989c102284fc3a60b27f4d9405f1e5b3f9afd5bf1be"
+    },
+    {
+      "title": "PubChem Periodic Table (web page and per-element sources)",
+      "path": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "elements",
+      "path": "data/elements.csv",
+      "title": "The 118 elements and their properties, one row per element",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "atomic_number"
+        ],
+        "fields": [
+          {
+            "name": "atomic_number",
+            "type": "integer",
+            "description": "Atomic number (protons)."
+          },
+          {
+            "name": "symbol",
+            "type": "string",
+            "description": "Chemical symbol."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Element name."
+          },
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period (row) of the periodic table, 1-7."
+          },
+          {
+            "name": "group",
+            "type": "integer",
+            "description": "IUPAC group (column), 1-18; blank for the lanthanides cerium to lutetium and the actinides thorium to lawrencium, which sit below the main table (lanthanum and actinium are placed in group 3)."
+          },
+          {
+            "name": "group_block",
+            "type": "string",
+            "description": "PubChem's family: alkali metal, alkaline earth metal, transition metal, post-transition metal, metalloid, nonmetal, halogen, noble gas, lanthanide or actinide."
+          },
+          {
+            "name": "standard_state",
+            "type": "string",
+            "description": "State at standard temperature and pressure (Solid, Liquid, Gas, or 'Expected to be' for synthetic elements)."
+          },
+          {
+            "name": "atomic_weight",
+            "type": "number",
+            "description": "Atomic weight (relative atomic mass), as PubChem gives it."
+          },
+          {
+            "name": "electron_configuration",
+            "type": "string",
+            "description": "Ground-state electron configuration."
+          },
+          {
+            "name": "electronegativity_pauling",
+            "type": "number",
+            "description": "Electronegativity, Pauling scale."
+          },
+          {
+            "name": "atomic_radius_pm",
+            "type": "number",
+            "description": "Atomic radius, picometres (as given by PubChem)."
+          },
+          {
+            "name": "ionization_energy_ev",
+            "type": "number",
+            "description": "First ionization energy, electronvolts."
+          },
+          {
+            "name": "electron_affinity_ev",
+            "type": "number",
+            "description": "Electron affinity, electronvolts."
+          },
+          {
+            "name": "oxidation_states",
+            "type": "string",
+            "description": "Common oxidation states."
+          },
+          {
+            "name": "melting_point_k",
+            "type": "number",
+            "description": "Melting point, kelvin."
+          },
+          {
+            "name": "boiling_point_k",
+            "type": "number",
+            "description": "Boiling point, kelvin."
+          },
+          {
+            "name": "density_g_cm3",
+            "type": "number",
+            "description": "Density, grams per cubic centimetre."
+          },
+          {
+            "name": "year_discovered",
+            "type": "year",
+            "description": "Year of discovery; blank for elements known since antiquity."
+          },
+          {
+            "name": "known_since_antiquity",
+            "type": "boolean",
+            "description": "True for the 13 elements known since ancient times."
+          },
+          {
+            "name": "cpk_hex_color",
+            "type": "string",
+            "description": "Conventional CPK display colour (hex), used in molecule diagrams."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "discoveries",
+      "title": "The 19th century found more elements than any other: 47 of the 118",
+      "description": "Chemical elements by period of discovery: known since antiquity, then by half-century.",
+      "resources": [
+        "elements"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "datum.known_since_antiquity == true || datum.known_since_antiquity == 'True' || datum.known_since_antiquity == 'true'",
+            "as": "ancient"
+          },
+          {
+            "calculate": "datum.ancient ? 0 : (isDate(datum.year_discovered) ? year(datum.year_discovered) : toNumber(datum.year_discovered))",
+            "as": "y"
+          },
+          {
+            "calculate": "datum.ancient ? 1600 : max(1650, floor(datum.y/50)*50)",
+            "as": "start"
+          },
+          {
+            "calculate": "datum.ancient ? 'Antiquity' : toString(datum.start) + '-' + substring(toString(datum.start + 49), 2)",
+            "as": "Period"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "Period",
+              "start"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#7e22ce"
+        },
+        "encoding": {
+          "x": {
+            "field": "Period",
+            "type": "ordinal",
+            "sort": {
+              "field": "start"
+            },
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Elements discovered"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Period",
+              "type": "ordinal"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "title": "Elements"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
