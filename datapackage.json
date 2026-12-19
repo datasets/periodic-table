@@ -208,7 +208,8 @@
             },
             "axis": {
               "title": null,
-              "labelAngle": 0
+              "labelAngle": -45,
+              "labelAlign": "right"
             }
           },
           "y": {
