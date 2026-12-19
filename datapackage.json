@@ -1,7 +1,7 @@
 {
   "name": "periodic-table",
   "title": "Periodic Table of Elements: All 118 Elements and Their Properties",
-  "description": "All 118 chemical elements with atomic number, symbol, period and group, atomic weight, electron configuration, electronegativity, radius, ionization energy, melting and boiling points, density, state and year of discovery. The 19th century found more elements than any other, 47 of the 118; the last four were named in 2016. From PubChem, the US National Library of Medicine's chemistry database.",
+  "description": "All 118 chemical elements with atomic number, symbol, period and group, atomic weight, electron configuration, electronegativity, radius, ionization energy, melting and boiling points, density, state and year of discovery. The 1800s found more elements than any other century, 47 of the 118; the last four were named in 2016. From PubChem, the US National Library of Medicine's chemistry database.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -87,7 +87,7 @@
           {
             "name": "atomic_weight",
             "type": "number",
-            "description": "Atomic weight (relative atomic mass), as PubChem gives it."
+            "description": "Atomic weight (relative atomic mass), as PubChem gives it; some differ from IUPAC standard values."
           },
           {
             "name": "electron_configuration",
@@ -102,7 +102,7 @@
           {
             "name": "atomic_radius_pm",
             "type": "number",
-            "description": "Atomic radius, picometres (as given by PubChem)."
+            "description": "Van der Waals atomic radius, picometres."
           },
           {
             "name": "ionization_energy_ev",
@@ -142,7 +142,7 @@
           {
             "name": "known_since_antiquity",
             "type": "boolean",
-            "description": "True for the 13 elements known since ancient times."
+            "description": "True for the 13 elements PubChem lists as known since ancient times (its list includes aluminium, first isolated in 1825)."
           },
           {
             "name": "cpk_hex_color",
@@ -156,7 +156,7 @@
   "views": [
     {
       "name": "discoveries",
-      "title": "The 19th century found more elements than any other: 47 of the 118",
+      "title": "The 1800s found more elements than any other century: 47 of the 118",
       "description": "Chemical elements by period of discovery: known since antiquity, then by half-century.",
       "resources": [
         "elements"
